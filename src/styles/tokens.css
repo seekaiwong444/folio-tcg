@@ -1,0 +1,235 @@
+/* Collector's Archival Folio — Design Tokens & Color Scheme */
+
+:root {
+  /* Light (Archival Linen & Vellum) raw palette */
+  --bg-canvas-light: #f4eee3;
+  --bg-surface-light: #fbf8f1;
+  --bg-elevated-light: #ffffff;
+  --bg-recessed-light: #e9e0d0;
+  --bg-page-sheet-light: #f9f4ea;
+  --bg-pocket-light: #efe8da;
+
+  --ink-primary-light: #1e1814;
+  --ink-secondary-light: #5a4e43;
+  --ink-muted-light: #7c6f62;
+
+  --border-subtle-light: rgba(68, 52, 36, 0.14);
+  --border-strong-light: rgba(68, 52, 36, 0.28);
+  --brass-light: #996d27;
+  --brass-soft-light: rgba(153, 109, 39, 0.14);
+  --brass-ink-light: #fffdf8;
+
+  --oxblood-accent-light: #7d2929;
+  --forest-accent-light: #24543f;
+  --danger-light: #a62b2b;
+  --success-light: #246346;
+
+  /* Dark (Walnut Leather & Bookcloth) raw palette */
+  --bg-canvas-dark: #15110f;
+  --bg-surface-dark: #1f1a16;
+  --bg-elevated-dark: #29221d;
+  --bg-recessed-dark: #120e0c;
+  --bg-page-sheet-dark: #1c1714;
+  --bg-pocket-dark: #14100d;
+
+  --ink-primary-dark: #f2eadf;
+  --ink-secondary-dark: #c2b5a4;
+  --ink-muted-dark: #938474;
+
+  --border-subtle-dark: rgba(235, 212, 178, 0.13);
+  --border-strong-dark: rgba(235, 212, 178, 0.26);
+  --brass-dark: #d8ac5e;
+  --brass-soft-dark: rgba(216, 172, 94, 0.16);
+  --brass-ink-dark: #1b140d;
+
+  --oxblood-accent-dark: #b94b4b;
+  --forest-accent-dark: #4b9473;
+  --danger-dark: #e0635a;
+  --success-dark: #58b083;
+
+  /* Semantic tokens — fallback defaults */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --bg-recessed: var(--bg-recessed-light);
+  --bg-page-sheet: var(--bg-page-sheet-light);
+  --bg-pocket: var(--bg-pocket-light);
+
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --brass: var(--brass-light);
+  --brass-soft: var(--brass-soft-light);
+  --brass-ink: var(--brass-ink-light);
+
+  --oxblood-accent: var(--oxblood-accent-light);
+  --forest-accent: var(--forest-accent-light);
+  --danger: var(--danger-light);
+  --success: var(--success-light);
+
+  --shadow-card: 0 6px 18px rgba(18, 12, 8, 0.16);
+  --shadow-book: 0 18px 42px rgba(14, 10, 6, 0.34);
+  --shadow-modal: 0 28px 70px rgba(10, 7, 4, 0.45);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Modern Web Guidance: reflect system preference & meta override */
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --bg-recessed: var(--bg-recessed-dark);
+    --bg-page-sheet: var(--bg-page-sheet-dark);
+    --bg-pocket: var(--bg-pocket-dark);
+
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --brass: var(--brass-dark);
+    --brass-soft: var(--brass-soft-dark);
+    --brass-ink: var(--brass-ink-dark);
+
+    --oxblood-accent: var(--oxblood-accent-dark);
+    --forest-accent: var(--forest-accent-dark);
+    --danger: var(--danger-dark);
+    --success: var(--success-dark);
+
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.42);
+    --shadow-book: 0 24px 56px rgba(0, 0, 0, 0.62);
+    --shadow-modal: 0 32px 84px rgba(0, 0, 0, 0.72);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --bg-recessed: light-dark(var(--bg-recessed-light), var(--bg-recessed-dark));
+    --bg-page-sheet: light-dark(var(--bg-page-sheet-light), var(--bg-page-sheet-dark));
+    --bg-pocket: light-dark(var(--bg-pocket-light), var(--bg-pocket-dark));
+
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --brass: light-dark(var(--brass-light), var(--brass-dark));
+    --brass-soft: light-dark(var(--brass-soft-light), var(--brass-soft-dark));
+    --brass-ink: light-dark(var(--brass-ink-light), var(--brass-ink-dark));
+
+    --oxblood-accent: light-dark(var(--oxblood-accent-light), var(--oxblood-accent-dark));
+    --forest-accent: light-dark(var(--forest-accent-light), var(--forest-accent-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+/* Native UI theming */
+html {
+  accent-color: var(--brass);
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Binder Cover Swatches */
+.cover-oxblood {
+  --cover-base: #5e1f22;
+  --cover-deep: #3b1113;
+  --cover-stitch: rgba(226, 188, 128, 0.36);
+  --cover-foil: #e4c17a;
+}
+.cover-forest {
+  --cover-base: #1f4435;
+  --cover-deep: #132b21;
+  --cover-stitch: rgba(218, 198, 152, 0.34);
+  --cover-foil: #dfca96;
+}
+.cover-navy {
+  --cover-base: #1f334f;
+  --cover-deep: #132033;
+  --cover-stitch: rgba(212, 189, 144, 0.35);
+  --cover-foil: #e0c385;
+}
+.cover-linen {
+  --cover-base: #b8a68d;
+  --cover-deep: #8c7a62;
+  --cover-stitch: rgba(54, 40, 26, 0.3);
+  --cover-foil: #2c2117;
+}
+.cover-obsidian {
+  --cover-base: #262220;
+  --cover-deep: #151211;
+  --cover-stitch: rgba(218, 178, 108, 0.34);
+  --cover-foil: #ddb467;
+}
+.cover-ochre {
+  --cover-base: #8f5d24;
+  --cover-deep: #5e3b14;
+  --cover-stitch: rgba(248, 228, 188, 0.36);
+  --cover-foil: #f4deb0;
+}
+
+/* Subtle tactile cover material textures */
+.tex-leather {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0),
+    linear-gradient(135deg, var(--cover-base) 0%, var(--cover-deep) 100%);
+  background-size: 6px 6px, 9px 9px, 100% 100%;
+  background-position: 0 0, 3px 4px, 0 0;
+}
+
+.tex-linen {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, var(--cover-base) 0%, var(--cover-deep) 100%);
+}
+
+.tex-velvet {
+  background-image:
+    radial-gradient(circle at 25% 18%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(160deg, var(--cover-base) 0%, var(--cover-deep) 100%);
+}
